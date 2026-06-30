@@ -1,0 +1,25 @@
+appId: com.rsa.lembretedetarefas
+productName: Lembrete de Tarefas RSA
+icon: assets/icons/icon.ico
+directories:
+  output: release
+files:
+  - src/**/*
+  - assets/**/*
+  - '!**/*.map'
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: assets/icons/icon.ico
+  signAndEditExecutable: false
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Lembrete de Tarefas RSA
+  installerIcon: assets/icons/icon.ico
+  uninstallerIcon: assets/icons/icon.ico

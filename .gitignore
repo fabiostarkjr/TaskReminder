@@ -1,0 +1,15 @@
+node_modules/
+release/
+release-staging/
+release-build/
+dist/
+*.log
+logs/
+backup/
+database/database.db
+.DS_Store
+Thumbs.db
+.env
+.env.*
+*.db-wal
+*.db-shm

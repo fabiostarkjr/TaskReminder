@@ -1,0 +1,88 @@
+{
+  "name": "lembrete-de-tarefas",
+  "version": "1.0.0",
+  "description": "Lembrete de Tarefas RSA - Gerenciador de tarefas, lembretes e notificações locais (Electron + SQLite)",
+  "main": "src/main/main.js",
+  "author": "RSA",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --enable-logging",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder",
+    "dist:win": "node scripts/pre-dist-win.js && node scripts/build-icon.js && electron-builder --win && node scripts/post-dist-win.js",
+    "validate": "electron scripts/validate-system.js",
+    "validate:recorrencia": "electron scripts/validate-recorrencia.js",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "dependencies": {
+    "auto-launch": "^5.0.6",
+    "better-sqlite3": "^11.3.0",
+    "call-bind-apply-helpers": "^1.0.2",
+    "exceljs": "^4.4.0",
+    "pdfkit": "^0.15.0"
+  },
+  "devDependencies": {
+    "electron": "^32.0.0",
+    "electron-builder": "^25.0.5",
+    "rcedit": "^5.0.2"
+  },
+  "build": {
+    "appId": "com.rsa.lembretedetarefas",
+    "productName": "Lembrete de Tarefas RSA",
+    "directories": {
+      "output": "release-staging"
+    },
+    "icon": "assets/icons/icon.ico",
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "!**/*.map",
+      "node_modules/call-bind-apply-helpers/**/*",
+      "node_modules/pdfkit/**/*",
+      "node_modules/fontkit/**/*",
+      "node_modules/linebreak/**/*",
+      "node_modules/png-js/**/*",
+      "node_modules/restructure/**/*"
+    ],
+    "asarUnpack": [
+      "**/node_modules/better-sqlite3/**",
+      "**/node_modules/pdfkit/**"
+    ],
+    "extraResources": [
+      {
+        "from": "assets",
+        "to": "assets"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icons/icon.ico",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Lembrete de Tarefas RSA",
+      "installerIcon": "assets/icons/icon.ico",
+      "uninstallerIcon": "assets/icons/icon.ico"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Office"
+    },
+    "afterPack": "scripts/after-pack-icon.js"
+  }
+}

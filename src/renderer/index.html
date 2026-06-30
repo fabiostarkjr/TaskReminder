@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; media-src 'self';" />
+  <title>Lembrete de Tarefas RSA</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dark.css" id="theme-link" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand" aria-label="Lembrete de Tarefas RSA">
+      <div class="logo" aria-hidden="true">
+        <img class="logo-img" src="../../assets/icons/twenty.png" alt="" width="40" height="40" />
+      </div>
+      <div>
+        <div class="brand-rsa">R S A</div>
+      </div>
+    </div>
+    <nav class="menu">
+      <button class="menu-item active" data-page="dashboard">📊 Dashboard</button>
+      <button class="menu-item" data-page="tarefas">✅ Tarefas</button>
+      <button class="menu-item" data-page="calendario">📅 Calendário</button>
+      <button class="menu-item" data-page="historico">🕘 Histórico</button>
+      <button class="menu-item" data-page="configuracoes">⚙️ Configurações</button>
+      <button class="menu-item" data-page="sobre">💜 Sobre</button>
+    </nav>
+    <div class="sidebar-footer">
+      <div id="pendencias-badge" class="pendencias-badge">0 pendentes</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <input id="busca-global" type="search" placeholder="🔎 Pesquisar título, tag, observação..." />
+      <div class="topbar-right">
+        <div id="relogio" class="relogio">--:--:--</div>
+        <button id="btn-nova-tarefa" class="btn primary">＋ Nova tarefa</button>
+      </div>
+    </header>
+
+    <section id="page-dashboard" class="page active"></section>
+    <section id="page-tarefas" class="page"></section>
+    <section id="page-calendario" class="page"></section>
+    <section id="page-historico" class="page"></section>
+    <section id="page-configuracoes" class="page"></section>
+    <section id="page-sobre" class="page"></section>
+
+    <footer class="app-footer">
+      <p class="app-footer-versao">Desenvolvido especialmente ❤️ para Ruth Samara Asevêdo • Versão 1.0</p>
+      <p class="app-footer-frase">Nem toda demonstração de carinho precisa ser dita. Às vezes, ela é escrita em milhares de linhas de código.</p>
+    </footer>
+  </main>
+
+  <!-- Modal de tarefa -->
+  <div id="modal-tarefa" class="modal" hidden>
+    <div class="modal-content">
+      <header class="modal-header">
+        <h2 id="modal-tarefa-titulo">Nova tarefa</h2>
+        <button class="icon-btn" data-close>✕</button>
+      </header>
+      <form id="form-tarefa" class="form-grid" novalidate>
+        <input type="hidden" name="tarefa_id" />
+        <label>Título<input name="titulo" required maxlength="120" /></label>
+        <label>Categoria
+          <select name="categoria" id="select-categoria"></select>
+        </label>
+        <div id="grupo-nova-categoria" class="full" hidden>
+          <label>Nova categoria
+            <div class="nova-categoria-row">
+              <input type="text" id="input-nova-categoria" maxlength="40" placeholder="Ex.: Reuniões, Casa, Projetos…" />
+              <button type="button" class="btn primary" id="btn-add-categoria">Adicionar</button>
+              <button type="button" class="btn ghost" id="btn-cancel-categoria">Cancelar</button>
+            </div>
+          </label>
+        </div>
+        <label>Prioridade
+          <select name="prioridade">
+            <option>Muito baixa</option><option>Baixa</option>
+            <option selected>Normal</option><option>Alta</option><option>Urgente</option>
+          </select>
+        </label>
+        <label>Data<input type="date" name="data" required /></label>
+        <label>Hora<input type="time" name="hora" required /></label>
+        <label>Repetição
+          <select name="repeticao" id="select-repeticao">
+            <option>Uma vez</option><option>Todo dia</option><option>Toda semana</option>
+            <option>Todo mês</option><option>Vários meses</option><option>Todo ano</option>
+          </select>
+        </label>
+        <div id="grupo-data-fim" class="full" hidden>
+          <label>Até (data final)
+            <input type="date" name="data_fim" />
+          </label>
+          <small class="field-hint">Cria um lembrete em cada data do período, conforme a repetição escolhida.</small>
+        </div>
+        <label>Status
+          <select name="status">
+            <option>Pendente</option><option>Concluida</option>
+          </select>
+        </label>
+        <label class="cor-field">Cor
+          <div class="cor-picker">
+            <input type="color" name="cor" value="#3b82f6" />
+            <span class="cor-hex" id="cor-hex">#3B82F6</span>
+          </div>
+        </label>
+        <label class="full">Tags (separadas por vírgula)<input name="tags" /></label>
+        <label class="full">Descrição<textarea name="descricao" rows="2"></textarea></label>
+        <label class="full">Observação<textarea name="observacao" rows="2"></textarea></label>
+        <label class="checkbox full">
+          <input type="checkbox" name="favorito" /> Favorito
+        </label>
+        <footer class="form-actions full">
+          <button type="button" class="btn ghost" data-close>Cancelar</button>
+          <button type="button" class="btn primary" id="btn-salvar-tarefa">Salvar</button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+  <audio src="sounds/lembrete.wav" preload="auto" hidden aria-hidden="true"></audio>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

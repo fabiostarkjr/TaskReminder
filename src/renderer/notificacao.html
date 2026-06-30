@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; media-src 'self';" />
+  <title>Lembrete de Tarefas RSA</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dark.css" id="theme-link" />
+  <link rel="stylesheet" href="css/notificacao.css" />
+</head>
+<body class="notif-window">
+  <article class="notif-panel">
+    <header class="notif-header">
+      <span class="notif-icon">🔔</span>
+      <h1>Lembrete de tarefa</h1>
+    </header>
+    <div id="notif-body" class="notif-body"></div>
+    <footer class="notif-actions">
+      <button type="button" class="btn primary" data-action="concluir">Concluir</button>
+      <button type="button" class="btn" data-action="adiar5">Adiar 5 min</button>
+      <button type="button" class="btn" data-action="adiar10">Adiar 10 min</button>
+      <button type="button" class="btn" data-action="adiar30">Adiar 30 min</button>
+      <button type="button" class="btn ghost" data-action="ignorar">Ignorar hoje</button>
+      <button type="button" class="btn" data-action="abrir">Abrir no app</button>
+      <button type="button" class="btn primary" data-action="fechar">Fechar</button>
+    </footer>
+  </article>
+  <audio id="notif-som" src="sounds/lembrete.wav" preload="auto"></audio>
+  <script type="module" src="js/notificacao.js"></script>
+</body>
+</html>
